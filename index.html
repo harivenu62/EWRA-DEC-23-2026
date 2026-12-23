@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a"><title>EWRA Practitioner | UAE AML/CFT/CPF</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">E</div><div><b>EWRA Practitioner</b><small>UAE AML / CFT / CPF</small></div></div>
+  <p class="side-label">WORKSPACE</p>
+  <button class="nav active" data-view="dashboard">Overview</button>
+  <button class="nav" data-view="profile">Business profile</button>
+  <button class="nav" data-view="risks">Risk register</button>
+  <button class="nav" data-view="controls">Controls & testing</button>
+  <button class="nav" data-view="actions">Action plan</button>
+  <button class="nav" data-view="method">Methodology</button>
+  <div class="foot">● Local draft<small>Saved in this browser</small></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">ENTERPRISE-WIDE RISK ASSESSMENT</div><h1 id="page-title">Overview</h1></div><div class="header-actions"><span id="saved">Saved locally</span><button class="btn light" id="export">Export JSON</button><button class="btn" id="add">+ Add risk</button></div></header>
+<section id="dashboard" class="view active">
+  <div class="intro"><div><h2 id="entity-title">New EWRA engagement</h2><p id="entity-sub">Set up the organisation profile and document business-wide ML/TF/PF exposure.</p></div><span class="tag">DRAFT ASSESSMENT</span></div>
+  <div class="stats">
+    <article><small>Risks recorded</small><strong id="count-risks">0</strong><em>Across all dimensions</em></article>
+    <article><small>High / Very High residual</small><strong id="count-high">0</strong><em>Requires attention</em></article>
+    <article><small>Open actions</small><strong id="count-actions">0</strong><em>Remediation tracking</em></article>
+    <article><small>Evidence references</small><strong id="count-evidence">0</strong><em>Testing references recorded</em></article>
+  </div>
+  <div class="columns">
+    <article class="panel"><div class="panel-head"><div><h3>Residual risk profile</h3><p>Distribution of recorded risk ratings</p></div><span class="mini">LIVE</span></div><div id="profile-bars" class="empty">Add risks to generate the profile.</div></article>
+    <article class="panel"><h3>Practical workflow</h3><ol class="workflow"><li><b>Understand the business</b><small>Complete the organisation profile and scope.</small></li><li><b>Identify inherent risks</b><small>Record scenarios across all relevant dimensions.</small></li><li><b>Test controls</b><small>Assess design and operating effectiveness using evidence.</small></li><li><b>Determine residual risk</b><small>Challenge formula results and document judgement.</small></li><li><b>Manage remediation</b><small>Assign owners, due dates and closure evidence.</small></li></ol></article>
+  </div>
+  <article class="notice"><b>Regulatory and data-use reminder</b><p>Verify current UAE legislation, executive regulations and supervisory requirements before finalising any assessment. This MVP uses illustrative scoring, stores data only in this browser and is not designed for confidential customer or STR/SAR information.</p></article>
+</section>
+<section id="profile" class="view"><div class="section-head"><h2>Business profile</h2><p>Understand actual business activities before assigning risk ratings.</p></div>
+<form id="profile-form" class="panel form-grid">
+<label>Entity / legal name<input name="entity" placeholder="Enter legal name"></label>
+<label>Sector / activity<select name="sector"><option value="">Select sector</option><option>Bank / Financial Institution</option><option>Exchange House / Payments</option><option>Insurance</option><option>Real Estate</option><option>Accountancy / Audit</option><option>Corporate Service Provider</option><option>Dealer in Precious Metals and Stones</option><option>Virtual Asset Service Provider</option><option>Other DNFBP</option><option>Other business</option></select></label>
+<label>Supervisory authority<input name="regulator" placeholder="CBUAE / DFSA / FSRA / other"></label>
+<label>Assessment period<input name="period" placeholder="e.g. 01 Jan – 31 Dec 2026"></label>
+<label>Information cut-off date<input name="cutoff" type="date"></label>
+<label>Business locations<input name="locations" placeholder="UAE offices and overseas operations"></label>
+<label class="full">Business activities and operating model<textarea name="activities" rows="3" placeholder="Licensed and actual activities, products, services and customer journeys"></textarea></label>
+<label class="full">Customer profile<textarea name="customers" rows="3" placeholder="Individuals, corporates, industries, PEP exposure, non-residents, intermediaries"></textarea></label>
+<label class="full">Geographic and transaction footprint<textarea name="footprint" rows="3" placeholder="Customer/UBO/counterparty countries, source/destination of funds, transaction volumes and values"></textarea></label>
+<label class="full">Channels, technology and outsourcing<textarea name="channels" rows="3" placeholder="Face-to-face, digital, agents, introducers, systems and outsourced activities"></textarea></label>
+<div class="form-actions full"><span>Changes save automatically.</span><button class="btn" type="submit">Save business profile</button></div>
+</form></section>
+<section id="risks" class="view"><div class="section-head"><h2>Risk register</h2><p>Document scenarios, inherent exposure, mitigating controls and residual risk.</p></div>
+<div class="toolbar"><div><select id="filter-dim"><option value="">All dimensions</option><option>Customer</option><option>Geographic</option><option>Product / Service</option><option>Delivery Channel</option><option>Transaction</option><option>Other / Business-specific</option></select><select id="filter-rating"><option value="">All residual ratings</option><option>Low</option><option>Medium</option><option>High</option><option>Very High</option></select></div><button class="btn" id="add-risk">+ Add risk</button></div><div id="risk-table" class="panel table-panel"></div>
+</section>
+<section id="controls" class="view"><div class="section-head"><h2>Controls & testing</h2><p>Control existence is not proof of operating effectiveness. Record testing and exceptions.</p></div><div class="panel guidance"><div><b>Design effectiveness</b><p>Is the control appropriately designed to address the identified risk?</p></div><div><b>Operating effectiveness</b><p>Is the control consistently performed and evidenced?</p></div><div><b>Evidence standard</b><p>Record population, sample, test, exceptions and reviewer conclusion.</p></div></div><div id="controls-table" class="panel table-panel"></div></section>
+<section id="actions" class="view"><div class="section-head"><h2>Remediation action plan</h2><p>Track treatment of exposures and control weaknesses to closure.</p></div><div id="actions-table" class="panel table-panel"></div></section>
+<section id="method" class="view"><div class="section-head"><h2>Methodology & guidance</h2><p>Document and obtain approval for the scoring methodology adopted by the entity.</p></div>
+<div class="columns">
+<article class="panel"><h3>Inherent risk</h3><p>Assess risk before giving credit to mitigating controls.</p><table class="plain"><tr><th>Score</th><th>Likelihood</th><th>Impact</th></tr><tr><td>1</td><td>Rare</td><td>Insignificant</td></tr><tr><td>2</td><td>Unlikely</td><td>Minor</td></tr><tr><td>3</td><td>Possible</td><td>Moderate</td></tr><tr><td>4</td><td>Likely</td><td>Major</td></tr><tr><td>5</td><td>Almost certain</td><td>Severe</td></tr></table><div class="formula">Inherent score = Likelihood × Impact</div><p class="muted">Illustrative bands: 1–4 Low; 5–9 Medium; 10–16 High; 17–25 Very High.</p></article>
+<article class="panel"><h3>Control effectiveness</h3><p>Score each control factor from 1 to 5 based on actual evidence.</p><table class="plain"><tr><th>Score</th><th>Rating</th></tr><tr><td>1</td><td>Ineffective</td></tr><tr><td>2</td><td>Weak</td></tr><tr><td>3</td><td>Partially effective</td></tr><tr><td>4</td><td>Effective</td></tr><tr><td>5</td><td>Highly effective</td></tr></table><div class="formula">Residual = Inherent × (1 − Control / 5)</div><p class="muted">Control score is the rounded average of design and operating scores. Critical-control overrides must be considered.</p></article>
+</div>
+<article class="panel"><h3>Regulatory verification checklist</h3><ul><li>Applicable UAE federal AML/CFT/CPF legislation and executive regulations.</li><li>Relevant supervisory authority rulebook, notices, circulars and sector guidance.</li><li>UAE National Risk Assessment and relevant sectoral risk assessments.</li><li>Current FATF jurisdiction statements, UN designations and UAE TFS requirements.</li><li>Requirements relating to new technologies, products, practices and delivery channels.</li></ul><p class="muted">Do not rely on this app for legal updates. Verify legal references and effective dates against official sources and document the version/date used.</p></article>
+</section>
+</main></div>
+<dialog id="risk-modal"><form id="risk-form"><div class="modal-head"><div><div class="eyebrow">RISK ASSESSMENT</div><h2 id="modal-title">Add risk</h2></div><button type="button" id="close-modal" class="x">×</button></div><input type="hidden" name="id">
+<div class="form-grid">
+<label>Risk dimension<select name="dimension" required><option>Customer</option><option>Geographic</option><option>Product / Service</option><option>Delivery Channel</option><option>Transaction</option><option>Other / Business-specific</option></select></label>
+<label>Business area / product<input name="area" required placeholder="e.g. Corporate onboarding"></label>
+<label class="full">Risk scenario / description<textarea name="scenario" rows="3" required placeholder="How could the business be exposed to ML/TF/PF?"></textarea></label>
+<label class="full">Risk drivers / evidence<textarea name="drivers" rows="2" placeholder="Business data, typologies, sample findings, NRA/sectoral input"></textarea></label>
+<label>Likelihood<select name="likelihood"><option value="1">1 – Rare</option><option value="2">2 – Unlikely</option><option value="3" selected>3 – Possible</option><option value="4">4 – Likely</option><option value="5">5 – Almost certain</option></select></label>
+<label>Impact<select name="impact"><option value="1">1 – Insignificant</option><option value="2">2 – Minor</option><option value="3" selected>3 – Moderate</option><option value="4">4 – Major</option><option value="5">5 – Severe</option></select></label>
+<label class="full">Existing controls<textarea name="controls" rows="2" placeholder="Controls that directly mitigate this risk"></textarea></label>
+<label>Design effectiveness<select name="design"><option value="1">1 – Ineffective</option><option value="2">2 – Weak</option><option value="3" selected>3 – Partially effective</option><option value="4">4 – Effective</option><option value="5">5 – Highly effective</option></select></label>
+<label>Operating effectiveness<select name="operating"><option value="1">1 – Ineffective</option><option value="2">2 – Weak</option><option value="3" selected>3 – Partially effective</option><option value="4">4 – Effective</option><option value="5">5 – Highly effective</option></select></label>
+<label class="full">Control testing / evidence reference<textarea name="testing" rows="2" placeholder="Population, sample, procedure, evidence ID, exception and reviewer conclusion"></textarea></label>
+<label>Action owner<input name="owner" placeholder="Role / function"></label><label>Target date<input type="date" name="dueDate"></label>
+<label class="full">Remediation action<textarea name="action" rows="2" placeholder="Specific action to address risk or control gap"></textarea></label>
+<label class="full">Professional judgement / override<textarea name="override" rows="2" placeholder="Qualitative adjustment, critical control failure or reason not to rely on formula result"></textarea></label>
+</div><div id="score-preview" class="formula"></div><div class="modal-actions"><button type="button" class="btn light" id="cancel-modal">Cancel</button><button class="btn" type="submit">Save risk</button></div>
+</form></dialog>
+<script src="app.js"></script></body></html>
